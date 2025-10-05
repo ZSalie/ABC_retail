@@ -24,10 +24,9 @@ namespace ABCRetailer.Services
                 ?? throw new InvalidOperationException("Azure Storage Connection not found");
 
             _tableServiceClient = new TableServiceClient(connectionString);
-            
-            _blobServiceClient = new BlobServiceClient(connectionString);
             _queueServiceClient = new QueueServiceClient(connectionString);
             _shareServiceClient = new ShareServiceClient(connectionString);
+            _blobServiceClient = new BlobServiceClient(connectionString);
             _logger = logger;
 
             InitializeStorageAsync().Wait();
