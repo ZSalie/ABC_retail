@@ -75,58 +75,67 @@ namespace ABCRetailer.Controllers
                         return View(model);
                     }
 
-                    // Create order and set Username here
-                    var order = new Order
-                    {
-                        PartitionKey = "Order",
-                        RowKey = Guid.NewGuid().ToString(), 
-                        //OrderId = Guid.NewGuid().ToString(),
-                        CustomerId = model.CustomerId,
-                        Username = customer.Name + " " + customer.Surname, // Set username here
-                        ProductId = model.ProductId,
-                        ProductName = product.ProductName,
-                        Quantity = model.Quantity,
-                        UnitPrice = product.Price,
-                        TotalPrice = product.Price * model.Quantity,
-                        Status = "Submitted", // Always starts as Submitted
-                        OrderDate = DateTime.SpecifyKind(model.OrderDate, DateTimeKind.Utc)
+                    //// Create order and set Username here
+                    //var order = new Order
+                    //{
+                    //    PartitionKey = "Order",
+                    //    RowKey = Guid.NewGuid().ToString(), 
+                    //    //OrderId = Guid.NewGuid().ToString(),
+                    //    CustomerId = model.CustomerId,
+                    //    Username = customer.Name + " " + customer.Surname, // Set username here
+                    //    ProductId = model.ProductId,
+                    //    ProductName = product.ProductName,
+                    //    Quantity = model.Quantity,
+                    //    UnitPrice = product.Price,
+                    //    TotalPrice = product.Price * model.Quantity,
+                    //    Status = "Submitted", // Always starts as Submitted
+                    //    OrderDate = DateTime.SpecifyKind(model.OrderDate, DateTimeKind.Utc)
 
-                    };
+                    //};
 
-                    await _storageService.AddEntityAsync(order);
+                    //await _storageService.AddEntityAsync(order);
 
-                    // Update product stock
-                    product.StockAvailable -= model.Quantity; // Fix: Subtract quantity from stock
-                    await _storageService.UpdateEntityAsync(product);
+                    //// Update product stock
+                    //product.StockAvailable -= model.Quantity; // Fix: Subtract quantity from stock
+                    //await _storageService.UpdateEntityAsync(product);
 
                     // Send message for new order
-                    var orderMessage = new
-                    {
-                        OrderId = order.RowKey, 
-                        CustomerId = customer.CustomerId,
-                        CustomerName = customer.Name + " " + customer.Surname,
-                        ProductName = product.ProductName,
-                        Quantity = order.Quantity,
-                        TotalPrice = order.TotalPrice,
-                        Status = order.Status
-                    };
+                    //var orderMessage = new
+                    //{
+                    //    OrderId = order.RowKey,
+                    //    CustomerId = customer.CustomerId,
+                    //    CustomerName = customer.Name + " " + customer.Surname,
+                    //    ProductName = product.ProductName,
+                    //    Quantity = order.Quantity,
+                    //    TotalPrice = order.TotalPrice,
+                    //    Status = order.Status
+                    //};
 
-                    await _storageService.SendMessageAsync("order-notifications", JsonSerializer.Serialize(orderMessage));
+                    //await _storageService.SendMessageAsync("order-notifications", JsonSerializer.Serialize(orderMessage));
 
-                    // Send stock update message
-                    var stockMessage = new
-                    {
-                        ProductId = product.ProductId,
-                        ProductName = product.ProductName,
-                        PreviousStock = product.StockAvailable + model.Quantity, // previous stock before update
-                        NewStock = product.StockAvailable,
-                        UpdatedBy = "Order System",
-                        UpdateDate = DateTime.UtcNow
-                    };
+                    //// Send stock update message
+                    //var stockMessage = new
+                    //{
+                    //    ProductId = product.ProductId,
+                    //    ProductName = product.ProductName,
+                    //    PreviousStock = product.StockAvailable + model.Quantity, // previous stock before update
+                    //    NewStock = product.StockAvailable,
+                    //    UpdatedBy = "Order System",
+                    //    UpdateDate = DateTime.UtcNow
+                    //};
 
-                    await _storageService.SendMessageAsync("stock-updates", JsonSerializer.Serialize(stockMessage));
+                    //await _storageService.SendMessageAsync("stock-updates", JsonSerializer.Serialize(stockMessage));
 
-                    TempData["Success"] = "Order created successfully!";
+                    // Step 1 Write order to new orders que
+
+                    await _storageService.SendMessageAsync("orders", JsonSerializer.Serialize(model));
+
+                    // Step 2 Read order-notification que
+
+
+
+
+                    TempData["Success"] = "Order submitted successfully!";
                     return RedirectToAction(nameof(Index));
                 }
                 catch (Exception ex)

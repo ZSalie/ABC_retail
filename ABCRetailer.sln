@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36301.6 d17.14
+VisualStudioVersion = 17.14.36301.6
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABCRetailer", "ABCRetailer.csproj", "{CFB5E44E-E21F-404A-AAC5-58EFBB891092}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABCRetailer", "Website\ABCRetailer.csproj", "{46F2BD07-A272-05EF-C33D-129A66671DC4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABCRetailerFunctions", "Functions\ABCRetailerFunctions.csproj", "{F7B7E4BA-5B5F-B8DE-1CDB-BFAFD3492D7F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +13,14 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{CFB5E44E-E21F-404A-AAC5-58EFBB891092}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CFB5E44E-E21F-404A-AAC5-58EFBB891092}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CFB5E44E-E21F-404A-AAC5-58EFBB891092}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CFB5E44E-E21F-404A-AAC5-58EFBB891092}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46F2BD07-A272-05EF-C33D-129A66671DC4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46F2BD07-A272-05EF-C33D-129A66671DC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46F2BD07-A272-05EF-C33D-129A66671DC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46F2BD07-A272-05EF-C33D-129A66671DC4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7B7E4BA-5B5F-B8DE-1CDB-BFAFD3492D7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7B7E4BA-5B5F-B8DE-1CDB-BFAFD3492D7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7B7E4BA-5B5F-B8DE-1CDB-BFAFD3492D7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7B7E4BA-5B5F-B8DE-1CDB-BFAFD3492D7F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
